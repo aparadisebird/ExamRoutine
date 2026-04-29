@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Routine | PHI, JU</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Configuration & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'playfair': ['Playfair Display', 'serif'],
+                        'sans': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#FDF6E3',
+                            300: '#F4D03F',
+                            400: '#E5C100',
+                            500: '#D4AF37', // Majestic Gold
+                            600: '#AA8C2C',
+                            800: '#715D1D',
+                        },
+                        royal: {
+                            900: '#0B1021',
+                            800: '#151E3D',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.3)',
+                        'gold-glow-lg': '0 0 40px rgba(212, 175, 55, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050814;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Animations */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background-image: url('https://i.postimg.cc/QdCTygRr/photo-2026-04-18-09-57-24.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .ambient-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            /* Dark overlay to keep text readable without blurring the photo */
+            background: radial-gradient(circle at 50% 50%, rgba(10, 15, 29, 0.6) 0%, rgba(5, 8, 20, 0.95) 100%);
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+            z-index: 1;
+        }
+
+        .orb-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(0,0,0,0) 70%);
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            bottom: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(21, 30, 61, 0.8) 0%, rgba(0,0,0,0) 70%);
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            top: 40%;
+            left: 60%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(0,0,0,0) 70%);
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -50px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+        }
+
+        /* Text Gradients */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #FDF6E3, #D4AF37, #AA8C2C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Timeline specific styles */
+        .timeline-dot {
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .exam-row:hover .timeline-dot {
+            box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.4);
+            background-color: #FDF6E3;
+            transform: scale(1.2);
+        }
+
+        .exam-row:hover .timeline-line {
+            background: linear-gradient(to bottom, #D4AF37, transparent);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Modal Styles */
+        #syllabus-modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #modal-content {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        /* Calendar Styles */
+        .calendar-day.exam-day {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 8px; /* Rounded box to fit text nicely */
+            font-weight: bold;
+            color: #FDF6E3;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 0;
+            transform: scale(1.05); /* Make exam days pop slightly */
+            z-index: 10;
+            position: relative;
+        }
+
+        .calendar-day.exam-day .date-num {
+            font-size: 0.85rem;
+            line-height: 1;
+        }
+
+        .calendar-day.exam-day .exam-label {
+            font-size: 0.45rem; /* Very small text */
+            margin-top: 3px;
+            color: #F4D03F; /* Bright gold for readability */
+            text-transform: uppercase;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        @media (min-width: 768px) {
+            .calendar-day.exam-day .exam-label {
+                font-size: 0.55rem;
+            }
+            .calendar-day.exam-day .date-num {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-royal-900 min-h-screen flex flex-col">
+
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="flex-grow container mx-auto px-4 sm:px-6 py-12 md:py-20 max-w-5xl relative z-10">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-16 reveal active">
+            <div class="inline-flex items-center justify-center p-3 rounded-full glass-panel mb-6 shadow-gold-glow">
+                <i class="ph ph-graduation-cap text-3xl text-gold-500"></i>
+            </div>
+            
+            <h2 class="font-sans text-gold-500 font-semibold tracking-[0.2em] uppercase text-sm md:text-base mb-3">
+                Jahangirnagar University
+            </h2>
+            
+            <h1 class="font-cinzel text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg">
+                Dept. of <span class="text-gradient-gold">Public Health</span> <br class="hidden md:block"/> & Informatics
+            </h1>
+            
+            <div class="h-px w-24 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mb-6"></div>
+            
+            <p class="font-playfair italic text-xl md:text-2xl text-gray-300">
+                4-2 Final Semester Examination Routine
+            </p>
+        </header>
+
+        <!-- Countdown Panel & Calendar Container -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 reveal">
+            <!-- Countdown Panel -->
+            <section class="h-full">
+                <div class="glass-panel rounded-2xl p-6 md:p-8 text-center relative overflow-hidden h-full flex flex-col justify-center">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+                    <h3 id="countdown-title" class="font-sans text-gray-400 uppercase tracking-widest text-xs mb-6 min-h-[1.5rem]">Time Until First Exam</h3>
+                    
+                    <div class="flex justify-center items-center gap-2 sm:gap-4 font-cinzel" id="countdown">
+                        <div class="flex flex-col items-center">
+                            <span class="text-3xl sm:text-4xl font-bold text-gold-400" id="days">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 mt-1 uppercase">Days</span>
+                        </div>
+                        <span class="text-2xl sm:text-3xl text-gold-800 font-bold mb-5">:</span>
+                        <div class="flex flex-col items-center">
+                            <span class="text-3xl sm:text-4xl font-bold text-gold-400" id="hours">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 mt-1 uppercase">Hours</span>
+                        </div>
+                        <span class="text-2xl sm:text-3xl text-gold-800 font-bold mb-5">:</span>
+                        <div class="flex flex-col items-center">
+                            <span class="text-3xl sm:text-4xl font-bold text-gold-400" id="minutes">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 mt-1 uppercase">Mins</span>
+                        </div>
+                        <span class="text-2xl sm:text-3xl text-gold-800 font-bold mb-5 hidden sm:block">:</span>
+                        <div class="flex flex-col items-center hidden sm:flex">
+                            <span class="text-3xl sm:text-4xl font-bold text-gold-400" id="seconds">00</span>
+                            <span class="text-[10px] sm:text-xs text-gray-400 mt-1 uppercase">Secs</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Panel -->
+            <section class="h-full">
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden h-full">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-sans text-gray-300 font-semibold uppercase tracking-wider text-sm">May 2026</h3>
+                        <i class="ph ph-calendar-blank text-gold-400 text-xl"></i>
+                    </div>
+                    
+                    <div class="grid grid-cols-7 gap-1 text-center font-sans text-xs mb-2 text-gray-400">
+                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                    </div>
+                    <!-- Calendar Grid (Starts Friday May 1st 2026) -->
+                    <div class="grid grid-cols-7 gap-1 text-center font-sans text-sm text-gray-300 items-center" id="calendar-grid">
+                        <!-- Empty slots for previous month -->
+                        <div class="py-1"></div><div class="py-1"></div><div class="py-1"></div><div class="py-1"></div><div class="py-1"></div>
+                        <!-- Days -->
+                        <div class="py-1">1</div>
+                        <div class="py-1">2</div>
+                        <div class="calendar-day exam-day cursor-pointer" title="Epidemiology-II" onclick="document.querySelectorAll('.glass-card')[0].click()">
+                            <span class="date-num">3</span>
+                            <span class="exam-label">Epi-II</span>
+                        </div>
+                        <div class="py-1">4</div>
+                        <div class="py-1">5</div>
+                        <div class="py-1">6</div>
+                        <div class="calendar-day exam-day cursor-pointer" title="Global Health" onclick="document.querySelectorAll('.glass-card')[1].click()">
+                            <span class="date-num">7</span>
+                            <span class="exam-label">Global</span>
+                        </div>
+                        <div class="py-1">8</div>
+                        <div class="py-1">9</div>
+                        <div class="calendar-day exam-day cursor-pointer" title="WASH" onclick="document.querySelectorAll('.glass-card')[2].click()">
+                            <span class="date-num">10</span>
+                            <span class="exam-label">Wash</span>
+                        </div>
+                        <div class="py-1">11</div>
+                        <div class="py-1">12</div>
+                        <div class="py-1">13</div>
+                        <div class="calendar-day exam-day cursor-pointer" title="Food Safety" onclick="document.querySelectorAll('.glass-card')[3].click()">
+                            <span class="date-num">14</span>
+                            <span class="exam-label">Food</span>
+                        </div>
+                        <div class="py-1">15</div>
+                        <div class="py-1">16</div>
+                        <div class="py-1">17</div>
+                        <div class="calendar-day exam-day cursor-pointer" title="Data Science" onclick="document.querySelectorAll('.glass-card')[4].click()">
+                            <span class="date-num">18</span>
+                            <span class="exam-label">Data</span>
+                        </div>
+                        <div class="py-1">19</div>
+                        <div class="calendar-day exam-day" title="Viva">
+                            <span class="date-num">20</span>
+                            <span class="exam-label">Viva</span>
+                        </div>
+                        <div class="py-1">21</div>
+                        <div class="py-1">22</div>
+                        <div class="py-1">23</div>
+                        <div class="py-1">24</div>
+                        <div class="py-1">25</div>
+                        <div class="py-1">26</div>
+                        <div class="py-1">27</div>
+                        <div class="py-1">28</div>
+                        <div class="py-1">29</div>
+                        <div class="py-1">30</div>
+                        <div class="py-1">31</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div class="text-center mb-8">
+            <p class="font-sans text-sm text-gray-400 italic">Click on any exam card below to view its syllabus details.</p>
+        </div>
+
+        <!-- Timeline Section -->
+        <section class="relative wrap overflow-hidden p-4 md:p-10 h-full">
+            
+            <!-- Center Vertical Line (Desktop) -->
+            <div class="hidden md:block absolute border-opacity-20 border-gold-500 h-full border-l-2 left-1/2 transform -translate-x-1/2 top-0 timeline-line"></div>
+            <!-- Left Vertical Line (Mobile) -->
+            <div class="md:hidden absolute border-opacity-20 border-gold-500 h-full border-l-2 left-6 top-0 timeline-line"></div>
+
+            <div id="routine-container" class="space-y-8 md:space-y-12">
+                <!-- Exams injected by JS -->
+            </div>
+
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="text-center mt-12 mb-8 reveal">
+            <button onclick="openImageModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 font-sans text-sm tracking-wider uppercase hover:bg-gold-500/20 hover:text-white transition-all duration-300">
+                <i class="ph ph-image text-lg"></i>
+                View Official Routine
+            </button>
+        </div>
+
+        <!-- Footer Message -->
+        <footer class="mt-12 mb-8 text-center reveal">
+            <div class="inline-block p-1 rounded-full bg-gradient-to-r from-gold-800 via-gold-400 to-gold-800 mb-6">
+                <div class="bg-royal-900 rounded-full px-6 py-2">
+                    <p class="font-playfair italic text-gold-300">"Success is the sum of small efforts, repeated day in and day out."</p>
+                </div>
+            </div>
+            <p class="font-sans text-sm text-gray-500 uppercase tracking-widest mb-4">Best of Luck • Batch 50</p>
+            <p class="font-sans text-xs text-gray-600">
+                Designed by - <a href="https://www.facebook.com/shifat.shahriar.siam.2002" target="_blank" class="text-gold-500 hover:text-gold-300 transition-colors border-b border-gold-500/30 hover:border-gold-300">Shifat Shahriar Siam</a> © 2026
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="image-modal-content" class="relative max-w-4xl w-11/12 max-h-[90vh] flex flex-col items-center transform scale-95 transition-transform duration-300">
+            <button onclick="closeImageModal()" class="absolute -top-12 md:-top-10 -right-2 md:-right-10 text-gray-400 hover:text-white transition-colors p-2 bg-black/50 rounded-full z-10">
+                <i class="ph ph-x text-2xl"></i>
+            </button>
+            <img src="https://i.postimg.cc/RFTNshS3/bph-4-2-exam-routine.jpg" alt="Official Exam Routine" class="max-w-full max-h-[85vh] object-contain rounded-lg border border-gold-500/30 shadow-2xl">
+        </div>
+    </div>
+
+    <!-- Syllabus Modal -->
+    <div id="syllabus-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none">
+        <div id="modal-content" class="glass-panel w-11/12 max-w-3xl rounded-2xl border border-gold-500/30 shadow-2xl transform scale-95 relative flex flex-col bg-[#0b1021]/95">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-gold-500/20 flex justify-between items-start sticky top-0 bg-[#0b1021]/90 backdrop-blur-md rounded-t-2xl z-10">
+                <div>
+                    <span id="modal-code" class="inline-block px-2 py-1 bg-gold-500/10 text-gold-400 rounded text-xs font-mono mb-2 border border-gold-500/20"></span>
+                    <h2 id="modal-title" class="font-playfair text-2xl md:text-3xl font-bold text-white"></h2>
+                </div>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body (Scrollable) -->
+            <div id="modal-body" class="p-6 md:p-8 overflow-y-auto font-sans text-gray-300 space-y-6 flex-grow custom-scrollbar">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Custom scrollbar for modal */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.5);
+        }
+    </style>
+
+    <script>
+        // --- Exam Data with Syllabus ---
+        const exams = [
+            { 
+                date: "3 May", day: "Sunday", code: "PHI 4202", title: "Epidemiology-II", icon: "ph-activity", type: "theory",
+                syllabus: {
+                    rationale: "The aim of this course is to enable students to interpret a range of epidemiological methods, advanced quantitative methods used in epidemiological studies, and to apply these methods in their own research.",
+                    contents: [
+                        { topic: "A. Introduction", desc: "Concept of cause and effect and their relationship; Definition and classification of agent, host, environment; Epidemiological triad and interrelationship; Dynamics of disease transmission." },
+                        { topic: "B. Epidemiological Methods", desc: "Types of epidemiological studies, cohort studies, case-control studies; Precision and statistics in epidemiologic studies; Causal diagrams." },
+                        { topic: "C. Experimental Epidemiology", desc: "Definition, aims, types; Randomized control trials; Field trial; Community trials." },
+                        { topic: "D. Measurement of Association", desc: "Definition, Calculation of risk ratio, rate ratio, odds ratio, absolute risk; Attributable risk and rate differences; Choosing suitable measures." },
+                        { topic: "E. Epidemiological Inference", desc: "Measures of Disease Frequency; Causation and Causal Inference; Types of causal relationships; Measures of Occurrence; Measures of Effect and Measures of Association; use directed acyclic diagrams..." },
+                        { topic: "F. Clinical Epidemiology", desc: "Studies of diagnostic and screening tests; Validity and reliability; Overview of screening program-cancer screening, tuberculosis, diabetes mellitus, neglected tropical diseases (NTDs); Therapy-Randomized Controlled Trials..." },
+                        { topic: "G. Infectious Disease Epidemiology", desc: "Outbreak investigation; Epidemic investigation; Quarantine, Isolation, Transmission dynamics; Response activities and mathematical modelling; Case studies..." },
+                        { topic: "H. Non Communicable Disease Epidemiology", desc: "Causation framework, Levels of prevention, Screening." }
+                    ]
+                }
+            },
+            { 
+                date: "7 May", day: "Thursday", code: "PHI 4205", title: "Global Health", icon: "ph-globe-hemisphere-east", type: "theory",
+                syllabus: {
+                    rationale: "Health is becoming a global problem, with NCDs and emerging and remerging diseases being the major cause of morbidity and mortality around the globe. This course is designed to orient the students about the issues and address the burden of public health including research on global health.",
+                    contents: [
+                        { topic: "A. Introduction", desc: "Global health situation and the variations in health status between and within countries; Key issues in global health; Global health indicators; Global health determinants; Genesis of global health..." },
+                        { topic: "B. Infectious diseases & NCDs", desc: "AIDS, TB and Malaria, emerging diseases and NCDs – a challenge to global health: Important infectious diseases from a global perspective, Zoonotic Diseases, COVID-19." },
+                        { topic: "C. Globalization and Health", desc: "Globalization, urbanization, migration, environmental change and global health; Bioterrorism and security; Global solidarity on vaccine and vaccination; global trade of harmful products- substance abuse." },
+                        { topic: "D. Conflict and global health", desc: "Typology of emergencies; the dynamic of emergencies; Different types of conflicts and impact on health; the importance of the local and regional situation regarding social and economic circumstances." },
+                        { topic: "E. Global health ethics and human rights", desc: "Ethics and global health; Ethical Challenges in global health research; Global health governance; Political context of global health policy and advocacy; Global health and human rights." }
+                    ]
+                }
+            },
+            { 
+                date: "10 May", day: "Sunday", code: "PHI 4201", title: "WASH - Water Sanitation and Hygiene", icon: "ph-drop", type: "theory",
+                syllabus: {
+                    rationale: "This course aims to improve the health and learning performance of community people by reducing the incidence of water and sanitation-related diseases. It requires appropriate WASH initiatives that keep the environment, community, ecosystem clean.",
+                    contents: [
+                        { topic: "A. Introduction", desc: "Safe Water, Water Quality: Microbiological, Chemical, Physical/ Aesthetic, Radionuclide, Indicator Organisms, Water Quality Test... History and concept of sanitation and hygiene." },
+                        { topic: "B. Sources of water and supply planning", desc: "Hydrologic Cycle, Surface waters, Sources of Drinking Water, Groundwater, Improved Water Supplies, Rural/Urban water sources; Water Source Engineering." },
+                        { topic: "C. Water pollution and treatment", desc: "Centralized water Treatment... Sewage treatment; Industrial waste water treatment... Safe Storage and Treatment Processes: Disinfection, Particle Removal, Reverse Osmosis." },
+                        { topic: "D. Sanitation", desc: "Centralized wastewater treatment and reuse, Sanitary Engineering, Sewage collection systems, Excreta Disposal... Solid waste management and disposal." },
+                        { topic: "E. Hygiene", desc: "Physical, Chemical and Biological factors of hygiene, Water and air hygiene, Hygiene of foodstuffs; Hand hygiene; Showering and bathing; Menstrual hygiene management." },
+                        { topic: "F. WASH-related diseases", desc: "Water-Related Diseases: Transmission Routes and Prevention Strategies, Waterborne Diseases, Water Washed, Water-Based." },
+                        { topic: "G. Education based WASH Policy", desc: "WASH in school, water scarcity, pollution; different approach to learn hygiene: child-to-child approach; personal and community hygiene activities." },
+                        { topic: "H. National Strategy", desc: "National Strategy of Water Supply, Sanitation and Hygiene in Bangladesh: state of water supply, urban/rural supply, solid waste management, capacity development." }
+                    ]
+                }
+            },
+            { 
+                date: "14 May", day: "Thursday", code: "PHI 4203", title: "Food Safety and Security", icon: "ph-shield-check", type: "theory",
+                syllabus: {
+                    rationale: "This course will help handling, preparation and storage of food in ways that prevent food borne illness. This course will help students to learn the trends in global food production, processing, distribution and preparation prevent new challenges of food safety and security.",
+                    contents: [
+                        { topic: "A. Introduction", desc: "Food safety and security; Food contaminants: Biological, chemical and physical/radiological (CBPR). Food adulteration; responsible departments." },
+                        { topic: "B. Ways of food contamination", desc: "Food hygiene; food-borne pathogens; investigation of food borne disease outbreak; seven principles of Hazard Analysis Critical Control Point (HACCP); Food adulteration acts; CODEX." },
+                        { topic: "C. Sterilization and Preservation", desc: "Pasteurization; Ultra high temperature (UHT); Holder method, Flash method; high temperature and short time (HTST) method; and sterilization procedures of food." },
+                        { topic: "D. Food borne diseases", desc: "Burden in Developing Countries, Vulnerable Groups at Risk... Potential signs and symptoms of acute/ chronic chemical exposure... superbug in food." },
+                        { topic: "E. Chemical and microbiological risks", desc: "Food toxicology; the assessment, management and communication; effects of genetically modified foods (GMO) on our health." },
+                        { topic: "F. Safety, security & climate", desc: "Risk assessment, management and communication; use of food as a tool for terrorism; climate change and food security; effects on food production, availability and prices." },
+                        { topic: "G. Food safety emergencies", desc: "The International Food Safety Authorities Network (INFOSAN), Global INFOSAN strategic plan." },
+                        { topic: "H. Programs and organizations", desc: "Food safety and sanitation programs and related organizations (i.e. FAO) in Bangladesh; national and global issues. FAO/WHO guide for risk analysis." }
+                    ]
+                }
+            },
+            { 
+                date: "18 May", day: "Monday", code: "PHI 4204", title: "Data Science", icon: "ph-graph", type: "theory",
+                syllabus: {
+                    rationale: "This course will equip students with the tools and skills to manage and analyse very large datasets across healthcare systems. It will focus on the common machine learning methods and their application to solve problems in health sciences.",
+                    contents: [
+                        { topic: "A. Introduction", desc: "Definition of Data Science, Big Data and Predictive Analytics, Artificial intelligence, Machine learning algorithm." },
+                        { topic: "B. Linear Algebra & Matrix Computing", desc: "Matrices, Matrix Operations, Scalars, Vectors and Matrices, Eigenvalues and Eigenvectors." },
+                        { topic: "C. Dimensionality Reduction", desc: "Principal Component Analysis (PCA), Independent Component Analysis (ICA), Factor Analysis (FA)." },
+                        { topic: "D. Supervised Learning Algorithms", desc: "Classification- KNN algorithm, Naive Bayes algorithm, Bayes formula, Logistic Regression, Support Vector Machines. Regression Algorithms: Linear regression." },
+                        { topic: "E. Unsupervised Learning", desc: "K-Means Clustering, Hierarchical Clustering, Apriori Association Rules Learning." },
+                        { topic: "F. Big Longitudinal Data Analysis", desc: "Time Series Analysis, ARIMA model, Structural Equation Modeling (SEM)." }
+                    ]
+                }
+            },
+            { 
+                date: "20 May", day: "Wednesday", code: "PHI 4208", title: "Viva", icon: "ph-microphone-stage", type: "viva",
+                syllabus: null // Viva has no specific syllabus details
+            }
+        ];
+
+        // --- Render Timeline ---
+        const container = document.getElementById('routine-container');
+
+        exams.forEach((exam, index) => {
+            const isLeft = index % 2 === 0;
+            // Add click handler for courses with syllabus
+            const clickHandler = exam.syllabus ? `onclick="openModal(${index})"` : '';
+            const cursorClass = exam.syllabus ? 'cursor-pointer' : 'cursor-default';
+            const hoverText = exam.syllabus ? '<div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity text-xs text-gold-500/70 bg-gold-500/10 px-2 py-1 rounded">Click for Syllabus</div>' : '';
+
+            const html = `
+                <div class="exam-row mb-8 flex justify-between items-center w-full reveal ${isLeft ? 'md:flex-row-reverse' : ''}">
+                    
+                    <div class="order-1 hidden md:block md:w-5/12"></div>
+                    
+                    <div class="z-20 flex items-center order-1 shadow-xl w-6 h-6 rounded-full bg-gold-500 timeline-dot absolute left-[15px] md:relative md:left-auto"></div>
+                    
+                    <div class="order-1 pl-12 md:pl-0 w-full md:w-5/12">
+                        <div class="glass-card rounded-2xl p-5 md:p-7 relative overflow-hidden group ${cursorClass}" ${clickHandler}>
+                            
+                            <div class="absolute -inset-10 bg-gradient-to-r from-gold-500/0 via-gold-500/10 to-gold-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-in-out transform -translate-x-full group-hover:translate-x-full"></div>
+                            
+                            ${hoverText}
+
+                            <div class="flex items-start justify-between mb-4 relative z-10">
+                                <div>
+                                    <h4 class="font-cinzel font-bold text-2xl text-gold-400 mb-1">${exam.date}</h4>
+                                    <span class="font-sans text-xs uppercase tracking-widest text-gray-400">${exam.day}</span>
+                                </div>
+                                <div class="bg-royal-800/50 p-3 rounded-xl border border-gold-500/20 shadow-inner">
+                                    <i class="${exam.icon} text-2xl text-gold-300"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="h-px w-full bg-gradient-to-r from-gold-500/30 to-transparent mb-4"></div>
+                            
+                            <div class="relative z-10">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-xs font-mono text-gold-100 mb-2 border border-white/5">
+                                    ${exam.code}
+                                </span>
+                                <h3 class="font-playfair text-xl md:text-2xl font-semibold text-white leading-tight">
+                                    ${exam.title}
+                                </h3>
+                                ${exam.type === 'viva' 
+                                    ? '<p class="mt-3 text-sm text-amber-200/70 italic flex items-center gap-2"><i class="ph-fill ph-warning-circle"></i> Practical & Oral Examination</p>' 
+                                    : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+
+        // --- Modal Logic ---
+        const modal = document.getElementById('syllabus-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal(index) {
+            const exam = exams[index];
+            if (!exam.syllabus) return;
+
+            // Populate Modal Content
+            document.getElementById('modal-code').innerText = exam.code;
+            document.getElementById('modal-title').innerText = exam.title;
+            
+            let bodyHtml = `
+                <div class="mb-6">
+                    <h4 class="text-gold-400 font-semibold mb-2 uppercase tracking-wide text-sm">Rationale</h4>
+                    <p class="text-gray-300 leading-relaxed text-sm md:text-base bg-white/5 p-4 rounded-lg border border-white/10 italic">
+                        ${exam.syllabus.rationale}
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-gold-400 font-semibold mb-3 uppercase tracking-wide text-sm border-b border-gold-500/20 pb-2">Course Contents</h4>
+                    <div class="space-y-4">
+            `;
+
+            exam.syllabus.contents.forEach(content => {
+                bodyHtml += `
+                    <div class="group">
+                        <h5 class="text-white font-medium mb-1 group-hover:text-gold-300 transition-colors">${content.topic}</h5>
+                        <p class="text-sm text-gray-400 leading-relaxed pl-4 border-l-2 border-gold-500/20">${content.desc}</p>
+                    </div>
+                `;
+            });
+
+            bodyHtml += `</div></div>`;
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+
+            // Show Modal with Animation
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on click outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        
+        // --- Image Modal Logic ---
+        const imgModal = document.getElementById('image-modal');
+        const imgModalContent = document.getElementById('image-modal-content');
+
+        function openImageModal() {
+            imgModal.classList.remove('opacity-0', 'pointer-events-none');
+            imgModalContent.classList.remove('scale-95');
+            imgModalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            imgModal.classList.add('opacity-0', 'pointer-events-none');
+            imgModalContent.classList.remove('scale-100');
+            imgModalContent.classList.add('scale-95');
+            document.body.style.overflow = '';
+        }
+
+        imgModal.addEventListener('click', (e) => {
+            if (e.target === imgModal) closeImageModal();
+        });
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!modal.classList.contains('opacity-0')) closeModal();
+                if (!imgModal.classList.contains('opacity-0')) closeImageModal();
+            }
+        });
+
+        // --- Dynamic Countdown Timer Logic ---
+        const examDates = [
+            { title: "PHI 4202 Epidemiology-II", time: new Date('May 3, 2026 11:00:00').getTime() },
+            { title: "PHI 4205 Global Health", time: new Date('May 7, 2026 11:00:00').getTime() },
+            { title: "PHI 4201 WASH", time: new Date('May 10, 2026 11:00:00').getTime() },
+            { title: "PHI 4203 Food Safety", time: new Date('May 14, 2026 11:00:00').getTime() },
+            { title: "PHI 4204 Data Science", time: new Date('May 18, 2026 11:00:00').getTime() },
+            { title: "PHI 4208 Viva", time: new Date('May 20, 2026 11:00:00').getTime() }
+        ];
+
+        let countdownInterval;
+        let celebrationInterval;
+        const celebrationMessages = [
+            "Freedom at last! 🎉",
+            "Sleep schedule: Restored 😴",
+            "Time to celebrate! 🎓",
+            "You survived 4-2! 🏆",
+            "Next stop: Graduation! 🚀"
+        ];
+        let msgIndex = 0;
+
+        function startCelebration() {
+            const titleEl = document.getElementById('countdown-title');
+            const countdownEl = document.getElementById('countdown');
+            
+            if(titleEl) titleEl.innerText = "Examination Period Concluded!";
+            
+            function showNextMessage() {
+                if(countdownEl) {
+                    countdownEl.innerHTML = `
+                        <div class='text-2xl sm:text-3xl md:text-4xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-white to-gold-400 py-4 text-center transition-all duration-700 ease-in-out transform scale-105 hover:scale-110 drop-shadow-[0_0_15px_rgba(212,175,55,0.6)]'>
+                            ${celebrationMessages[msgIndex]}
+                        </div>`;
+                }
+                msgIndex = (msgIndex + 1) % celebrationMessages.length;
+            }
+            
+            showNextMessage(); // Show first immediately
+            celebrationInterval = setInterval(showNextMessage, 3500); // Change every 3.5 seconds
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            
+            let targetExam = null;
+            for (let i = 0; i < examDates.length; i++) {
+                if (examDates[i].time > now) {
+                    targetExam = examDates[i];
+                    break;
+                }
+            }
+
+            const titleEl = document.getElementById('countdown-title');
+            const countdownEl = document.getElementById('countdown');
+
+            if (!targetExam) {
+                clearInterval(countdownInterval);
+                startCelebration();
+                return;
+            }
+
+            if(titleEl) titleEl.innerText = "Time Until " + targetExam.title + " Exam";
+
+            const distance = targetExam.time - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const daysEl = document.getElementById('days');
+            if (daysEl) {
+                daysEl.innerText = days.toString().padStart(2, '0');
+                document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+            }
+        }
+
+        countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- Scroll Reveal Animation ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        setTimeout(reveal, 100);
+
+    </script>
+</body>
+</html>
